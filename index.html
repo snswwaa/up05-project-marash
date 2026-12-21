@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новогодний Омск</title>
+<link rel="stylesheet" href="css/styles.css?v=99">
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#">Новогодний <span style="color:#cc3046;-webkit-text-fill-color:#cc3046">Омск</span></a>
+    <button id="menu" aria-expanded="false">Меню ☰</button><nav class="nav">
+      <a href="#events">Мероприятия</a>
+      <a href="#calendar">Календарь</a>
+      <a href="#locations">Локации</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+  </div>
+</header>
+
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main>
+
+<section class="hero">
+  <div class="hero-photo" aria-hidden="true">
+    <!-- ФОТО ДЛЯ ГЛАВНОГО БАННЕРА -->
+    <img src="image/winter-banner.jpg" alt="" fetchpriority="high">
+  </div>
+  <svg class="drift" aria-hidden="true" viewBox="0 0 1440 110" preserveAspectRatio="none"><path fill="#e8c389" d="M0 52 Q160 115 390 59 T920 58 T1440 5 V110 H0Z"/><path fill="var(--bg)" d="M0 55 Q160 118 390 62 T920 61 T1440 8 V110 H0Z"/></svg><div class="hero-tint" aria-hidden="true"></div>
+  <canvas id="garland" aria-hidden="true"></canvas>
+
+  <div class="wrap hero-content">
+    <h1 class="hero-title">Новогодний Омск<br>зовёт гулять!</h1>
+    <p class="hero-sub">Вечер вдвоём под огнями Любинского, каток с друзьями или прогулка всей семьёй? Выбирайте, каким будет ваш зимний день в Омске.</p>
+    <button class="btn-primary" id="details" type="button" aria-haspopup="dialog">Подписаться на афишу</button>
+  </div>
+</section>
+
+<section id="events">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title">Куда пойти этой зимой</h2>
+      <p>От первых огней на Любинском до рождественского забега — выбирайте, с чего начнётся ваша зимняя прогулка.</p><a class="section-link" href="#calendar">Выбрать день →</a>
+    </div>
+
+    <div class="main-events">
+
+      <article class="main-card" onclick="selectEvent(2)"><div class="body"><span class="date">25.12</span><h3>«Зимний пешеходный Любинский»</h3><p>Любинский проспект</p></div><div class="arrow">→</div></article>
+
+      <article class="main-card" onclick="selectEvent(1)"><div class="body"><span class="date">25.12</span><h3>Открытие главной ёлки</h3><p>Омская крепость</p></div><div class="arrow">→</div></article>
+
+      <article class="main-card" onclick="selectEvent(4)"><div class="body"><span class="date">31.12</span><h3>Новый год в крепости</h3><p>Омская крепость</p></div><div class="arrow">→</div></article>
+
+      <article class="main-card" onclick="selectEvent(7)"><div class="body"><span class="date">07.01</span><h3>Рождественский полумарафон</h3><p>Соборная площадь</p></div><div class="arrow">→</div></article>
+
+    </div>
+  </div>
+</section>
+
+<!-- КАЛЕНДАРЬ -->
+<section id="calendar">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title">Календарь мероприятий</h2>
+      <div class="map-filters">
+        <button class="chip active" onclick="filterMap('all',this)">Все</button>
+        <button class="chip" onclick="filterMap('fair',this)">Ярмарки</button>
+        <button class="chip" onclick="filterMap('ice',this)">Спорт и горки</button><button class="chip" onclick="filterMap('rink',this)">Катки</button>
+        <button class="chip" onclick="filterMap('town',this)">Гуляния</button>
+        <button class="chip" onclick="filterMap('indoor',this)">В помещении</button>
+      </div>
+    </div>
+
+    <div class="cal-layout">
+      <div class="dates"><div class="switcher"><button aria-pressed="true" onclick="showMonth(11)">Декабрь 2026</button><button aria-pressed="false" onclick="showMonth(0)">Январь 2027</button></div><div class="festive"><span class="bauble b0" aria-hidden="true"><i><b></b></i></span><span class="bauble b1" aria-hidden="true"><i><b></b></i></span><span class="bauble b2" aria-hidden="true"><i><b></b></i></span><span class="bauble b3" aria-hidden="true"><i><b></b></i></span><div id="months"><section class="cal-shell"><h3 class="cal-title">Декабрь <small>2026</small></h3><div class="cal-weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="cal-grid"><button class="cal-day has-event" style="grid-column-start: 2;" aria-pressed="false" aria-label="вторник, 1 декабря 2026 г., событий: 2">1</button><button class="cal-day has-event" aria-pressed="false" aria-label="среда, 2 декабря 2026 г., событий: 2">2</button><button class="cal-day has-event" aria-pressed="false" aria-label="четверг, 3 декабря 2026 г., событий: 2">3</button><button class="cal-day has-event" aria-pressed="false" aria-label="пятница, 4 декабря 2026 г., событий: 2">4</button><button class="cal-day has-event" aria-pressed="false" aria-label="суббота, 5 декабря 2026 г., событий: 2">5</button><button class="cal-day has-event" aria-pressed="false" aria-label="воскресенье, 6 декабря 2026 г., событий: 2">6</button><button class="cal-day has-event" aria-pressed="false" aria-label="понедельник, 7 декабря 2026 г., событий: 2">7</button><button class="cal-day has-event" aria-pressed="false" aria-label="вторник, 8 декабря 2026 г., событий: 2">8</button><button class="cal-day has-event" aria-pressed="false" aria-label="среда, 9 декабря 2026 г., событий: 2">9</button><button class="cal-day has-event" aria-pressed="false" aria-label="четверг, 10 декабря 2026 г., событий: 2">10</button><button class="cal-day has-event" aria-pressed="false" aria-label="пятница, 11 декабря 2026 г., событий: 3">11</button><button class="cal-day has-event" aria-pressed="false" aria-label="суббота, 12 декабря 2026 г., событий: 3">12</button><button class="cal-day has-event" aria-pressed="false" aria-label="воскресенье, 13 декабря 2026 г., событий: 3">13</button><button class="cal-day has-event" aria-pressed="false" aria-label="понедельник, 14 декабря 2026 г., событий: 2">14</button><button class="cal-day has-event" aria-pressed="false" aria-label="вторник, 15 декабря 2026 г., событий: 3">15</button><button class="cal-day has-event" aria-pressed="false" aria-label="среда, 16 декабря 2026 г., событий: 4">16</button><button class="cal-day has-event" aria-pressed="false" aria-label="четверг, 17 декабря 2026 г., событий: 4">17</button><button class="cal-day has-event" aria-pressed="false" aria-label="пятница, 18 декабря 2026 г., событий: 5">18</button><button class="cal-day has-event selected" aria-pressed="true" aria-label="суббота, 19 декабря 2026 г., событий: 6">19</button><button class="cal-day has-event" aria-pressed="false" aria-label="воскресенье, 20 декабря 2026 г., событий: 5">20</button><button class="cal-day has-event" aria-pressed="false" aria-label="понедельник, 21 декабря 2026 г., событий: 3">21</button><button class="cal-day has-event" aria-pressed="false" aria-label="вторник, 22 декабря 2026 г., событий: 5">22</button><button class="cal-day has-event" aria-pressed="false" aria-label="среда, 23 декабря 2026 г., событий: 5">23</button><button class="cal-day has-event" aria-pressed="false" aria-label="четверг, 24 декабря 2026 г., событий: 5">24</button><button class="cal-day has-event" aria-pressed="false" aria-label="пятница, 25 декабря 2026 г., событий: 7">25</button><button class="cal-day has-event" aria-pressed="false" aria-label="суббота, 26 декабря 2026 г., событий: 5">26</button><button class="cal-day has-event" aria-pressed="false" aria-label="воскресенье, 27 декабря 2026 г., событий: 5">27</button><button class="cal-day has-event" aria-pressed="false" aria-label="понедельник, 28 декабря 2026 г., событий: 3">28</button><button class="cal-day has-event" aria-pressed="false" aria-label="вторник, 29 декабря 2026 г., событий: 5">29</button><button class="cal-day has-event" aria-pressed="false" aria-label="среда, 30 декабря 2026 г., событий: 7">30</button><button class="cal-day has-event" aria-pressed="false" aria-label="четверг, 31 декабря 2026 г., событий: 8">31</button></div></section></div>
+</div><div class="cal-legend"><span class="dot"></span>Есть события <b></b>Выбранная дата</div></div>
+      <div class="day-panel" aria-live="polite" id="dayPanel"></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about"><img class="camera-scene" loading="lazy" src="image/camera-postcard.jpg" alt="">
+  <div class="wrap">
+    <div>
+      <h2>А давайте каждый год?</h2>
+      <p>Выберите любимое место в Омске и сделайте декабрьский снимок. Через год вернитесь туда же и повторите кадр. Со временем соберётся целый альбом о том, как меняетесь вы и ваш город.</p>
+      <a class="btn-primary" href="#locations">Выбрать место для прогулки</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two-col">
+    <div class="panel" id="locations">
+      <div class="panel-head">
+        <h3>Места для прогулок</h3><div class="walk-nav"><button aria-label="Предыдущие места">←</button><button aria-label="Следующие места">→</button></div>
+
+      </div>
+      <div class="locations" aria-live="polite">
+<div class="loc"><img loading="lazy" src="image/lubinski.webp" alt=""><span>Любинский проспект</span></div>
+<div class="loc"><img loading="lazy" src="image/walks/vlksm.webp" alt=""><span>Парк 30-летия ВЛКСМ</span></div>
+<div class="loc"><img loading="lazy" src="image/walks/sovetsky.webp" style="object-position:90% center" alt=""><span>Советский парк</span></div>
+<div class="loc"><img loading="lazy" src="image/walks/green-island.webp" alt=""><span>Зелёный остров</span></div>
+<div class="loc"><img loading="lazy" src="image/walks/victory.webp" style="object-position:72% center" alt=""><span>Парк Победы</span></div>
+<div class="loc"><img loading="lazy" src="image/walks/6.webp" alt=""><span>Парк 300-летия Омска</span></div>
+<div class="loc"><img loading="lazy" src="image/walks/7.webp" alt=""><span>Соборная площадь</span></div>
+<div class="loc"><img loading="lazy" src="image/walks/buchholz.webp" alt=""><span>Площадь Бухгольца</span></div>
+<div class="loc"><img loading="lazy" src="image/walks/lenina.webp" style="object-position:70% center" alt=""><span>Площадь Ленина</span></div>
+<div class="loc"><img loading="lazy" src="image/walks/irtysh.webp" style="object-position:65% center" alt=""><span>Иртышская набережная</span></div>
+<div class="loc"><img loading="lazy" src="image/walks/12.webp" alt=""><span>Омская крепость</span></div>
+</div>
+    </div>
+
+    <div class="panel" id="faq">
+      <div class="panel-head">
+        <h3>Перед выходом из дома</h3>
+
+      </div>
+
+      <div class="trail"><svg aria-hidden="true" viewBox="0 0 1000 500" preserveAspectRatio="none"><path d="M12 120 Q30 -10 165 84 T490 105 T850 82 C1050 45 1010 414 856 401 S645 330 502 405 S315 326 167 411 Q43 488 9 374" fill="none" stroke="#efd094" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/></svg><div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">С чего начать знакомство с новогодним Омском? <span aria-hidden="true">+</span></button><div class="faq-a">Начните с Любинского проспекта. Пройдитесь под гирляндами, загляните в витрины, а если захочется продолжить прогулку, отправляйтесь к ёлке на Соборной площади.</div></div><div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Куда пойти вдвоём вечером? <span aria-hidden="true">+</span></button><div class="faq-a">Попробуйте устроить фотопрогулку на Любинском. Пусть каждый снимет пять деталей, которые заметил только он. За чашкой чая в одном из заведений сравните, каким вы увидели один и тот же вечер.</div></div><div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Чем заняться с друзьями? <span aria-hidden="true">+</span></button><div class="faq-a">Соберите компанию на горках или выберите концерт в календаре. Заранее договоритесь, где встретитесь, если в толпе потеряете друг друга.</div></div><div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Как выбрать событие на выходные? <span aria-hidden="true">+</span></button><div class="faq-a">В календаре нажмите на субботу или воскресенье. Если уже знаете, чем хочется заняться, выберите категорию, например «Катки».</div></div><div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Нужно ли покупать билеты? <span aria-hidden="true">+</span></button><div class="faq-a">Условия зависят от площадки. Перед выходом уточните у организаторов, сколько стоит вход и нужна ли регистрация. На катке прокат коньков может оплачиваться отдельно.</div></div><div class="faq-item"><button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Что взять на прогулку? <span aria-hidden="true">+</span></button><div class="faq-a">Термос с горячим чаем, запасные варежки и заряженный телефон. Для долгой прогулки заранее присмотрите по пути место, где можно согреться.</div></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="winter-end"><div class="end-rule" aria-hidden="true">✦</div>
+  <div class="wrap foot">
+    <a class="logo" href="#">Новогодний <span style="color:#cc3046;-webkit-text-fill-color:#cc3046">Омск</span></a>
+    <nav class="end-links" aria-label="Разделы сайта в подвале">
+      <a href="#events">Мероприятия</a>
+      <a href="#calendar">Календарь</a>
+      <a href="#locations">Локации</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <span>Тёплых встреч и снежных прогулок зимой 2026–2027 годов!</span>
+    <div class="footer-legal">
+      <details class="privacy-note">
+        <summary>Политика конфиденциальности</summary>
+        <div class="privacy-copy">
+          <p>Имя и адрес электронной почты используются для отправки новостей и идей для зимних прогулок. Подписка оформляется с согласия пользователя.</p>
+          <p>Пользователь вправе отозвать согласие на обработку персональных данных и отказаться от рассылки.</p>
+          <p>Для оформления сайт может загружать шрифты Google. При переходе на сторонний сайт действуют его собственные правила обработки данных.</p>
+        </div>
+      </details>
+      <small>© 2026–2027 «Новогодний Омск»</small>
+    </div>
+  </div>
+</footer>
+
+
+<div class="modal" id="modal" role="dialog" aria-label="Подписка на афишу" aria-modal="true">
+  <div class="box">
+    <button class="x" onclick="closeModal()" aria-label="Закрыть">×</button>
+
+    <div id="formView">
+      <h3>Подписка на афишу</h3>
+      <p>Хотите узнавать об интересных новогодних мероприятиях в Омске? Укажите имя и адрес электронной почты, чтобы получать идеи для праздничных прогулок.</p>
+      <form id="subForm">
+        <label class="field"><span>ИМЯ</span><input required placeholder="Как вас зовут?"></label>
+        <label class="field"><span>Электронная почта</span><input type="email" required placeholder="name@example.com"></label>
+        <label class="consent"><input type="checkbox" required><span>Я согласен(на) на обработку указанных персональных данных.</span></label>
+        <button class="btn-primary" type="submit">Подписаться</button>
+      </form>
+    </div>
+
+    <div class="done" id="doneView">
+      <div class="ok">✓</div>
+      <h3>Спасибо!</h3>
+      <a class="btn-primary" href="https://omskgazzeta.ru/specproekt/novyj-god-2027/" target="_blank" rel="noopener" aria-label="Перейти к новогодним материалам (откроется в новой вкладке)">Перейти к новогодним материалам</a>
+      <button class="btn-primary" onclick="closeModal()">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<button id="toTop" aria-label="Наверх" title="Наверх" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l7-7 7 7M12 5v15"/></svg></button>
+<script src="js/script.js?v=98"></script>
+</body>
+</html>
